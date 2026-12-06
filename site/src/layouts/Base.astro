@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  bare?: boolean; // no header and footer (used by the 404 page)
+  path?: string; // the page's address, for pages that end in .html
+}
+const { title, description = site.description, image = '/assets/images/vines.jpg', bare = false } = Astro.props;
+const path = Astro.props.path ?? Astro.url.pathname;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.description}`;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL(image, site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="google-site-verification" content={site.googleSiteVerification} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#0b0f0e" />
+    <script is:inline>
+      // Apply the saved theme before the page paints. Dark is the default.
+      try { const t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Danielle Honigstein',
+      alternateName: ['דניאל הוניגשטיין', 'דניאלה הוניגשטיין'],
+      url: 'https://danielle-honig.com/',
+      image: 'https://danielle-honig.com/assets/images/vines.jpg',
+      sameAs: [
+        'https://www.linkedin.com/in/danielle-honigstein-a502bb27/',
+        'https://github.com/danielle-h',
+        'https://danielle-h.medium.com/',
+        'https://www.youtube.com/@daniellehonigstein3903',
+        'https://www.youtube.com/@DanielleHonigsteinMusic',
+        'https://gitlab.com/dsavir',
+        'https://honey-and-stone.com/',
+      ],
+    })} />
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalytics}`}></script>
+    <script is:inline define:vars={{ id: site.googleAnalytics }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    {!bare && <a class="skip" href="#main">Skip to content</a>}
+    {!bare && <Header />}
+    <main id="main"><slot /></main>
+    {!bare && <Footer />}
+  </body>
+</html>

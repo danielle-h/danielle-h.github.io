@@ -1,0 +1,32 @@
+---
+// The bare, embeddable sketch pages (/sketches/vines/ etc.), as on the old site: just the sketch, no header.
+import { sketches, P5 } from '../../../data/sketches';
+import { site } from '../../../data/site';
+
+export function getStaticPaths() {
+  return sketches.map((sketch) => ({ params: { slug: sketch.slug }, props: { sketch } }));
+}
+const { sketch } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{sketch.title} | {site.name}</title>
+    <meta name="description" content={`${sketch.title}, a p5.js sketch by Danielle Honigstein. Free to embed with attribution.`} />
+    <link rel="canonical" href={`${site.url}/sketches/${sketch.slug}/`} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+    <style is:inline>
+      html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+      canvas { display: block; margin: auto; }
+    </style>
+    <script is:inline src={P5}></script>
+    {sketch.scripts.map((s) => <script is:inline type="text/javascript" src={s}></script>)}
+  </head>
+  <body>
+    <div id={sketch.holder}>
+      <script is:inline type="text/javascript" src={sketch.main}></script>
+    </div>
+  </body>
+</html>

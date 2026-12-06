@@ -1,0 +1,94 @@
+---
+// /404.html — the rain animation from the old site, recoloured in the vines palette.
+// Animation inspired by Ethereal Loop (credited and linked below).
+import Base from '../layouts/Base.astro';
+---
+<Base path="/404.html" title="Page not found" bare>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="overlay" aria-hidden="true"></div>
+  <div class="container">
+    <h1>404</h1>
+    <p><strong>Page not found :(</strong></p>
+    <p>The requested page could not be found.</p>
+    <p class="actions">
+      <a class="btn btn--primary" href="/">Home</a>
+      <a class="btn" href="/posts/">Posts</a>
+      <a class="btn" href="/contact/">Contact</a>
+    </p>
+    <p class="credit">
+      Animation from <a href="https://ethereal-loop.github.io/?animation=8xlf-12" target="_blank" rel="noopener">Ethereal Loop</a> — awesome visuals paired with great music.
+    </p>
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    const canvas = document.getElementById('rain');
+    const ctx = canvas.getContext('2d');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+    // Vines palette: leaf green, teal, mint, lilac and blossom.
+    const hues = [[158, 60, 55], [168, 66, 40], [104, 70, 80], [275, 60, 78], [323, 52, 82]];
+
+    class Raindrop {
+      constructor() { this.reset(true); }
+      reset(initial) {
+        this.x = Math.random() * w;
+        this.y = initial ? -Math.random() * h : -20;
+        this.z = Math.random() * 0.5 + 0.5;
+        this.speed = Math.random() * 3 + 4 * this.z;
+        this.len = Math.random() * 20 + 10 * this.z;
+        this.opacity = Math.random() * 0.4 + 0.2;
+        this.phase = Math.random() * Math.PI * 2;
+        this.c = Math.random() < 0.85 ? hues[Math.floor(Math.random() * 3)] : hues[3 + Math.floor(Math.random() * 2)];
+      }
+      update() {
+        this.y += this.speed;
+        this.x += Math.sin(this.y * 0.02 + this.phase) * 0.5;
+        if (this.y > h + this.len) this.reset(false);
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x, this.y + this.len);
+        ctx.strokeStyle = `hsla(${this.c[0]}, ${this.c[1]}%, ${this.c[2]}%, ${this.opacity})`;
+        ctx.lineWidth = this.z * 2;
+        ctx.stroke();
+      }
+    }
+
+    const drops = [];
+    for (let i = 0; i < 950; i++) drops.push(new Raindrop());
+
+    function frame() {
+      ctx.fillStyle = 'rgba(11,15,14,0.1)';
+      ctx.fillRect(0, 0, w, h);
+      drops.forEach((d) => { d.update(); d.draw(); });
+    }
+    function animate() { frame(); requestAnimationFrame(animate); }
+
+    window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+
+    if (still) {
+      ctx.fillStyle = '#0b0f0e';
+      ctx.fillRect(0, 0, w, h);
+      drops.forEach((d) => { d.y = Math.random() * h; d.draw(); });
+    } else {
+      animate();
+    }
+  })();
+</script>
+
+<style>
+  :global(body) { background: #0b0f0e; color: #e6ede9; overflow: hidden; }
+  canvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
+  .overlay { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: linear-gradient(to bottom, rgba(11,15,14,0) 80%, rgba(11,15,14,0.8)); }
+  .container { position: relative; z-index: 1; margin: 10vh auto; max-width: 600px; padding: 0 1rem; text-align: center; }
+  h1 { font-size: clamp(5rem, 18vw, 9rem); margin: 0.3em 0 0.1em; color: #fff; text-shadow: 0 0 40px rgba(63, 207, 157, 0.35); }
+  p { font-size: 1.2em; }
+  .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .actions .btn:not(.btn--primary) { color: #e6ede9; border-color: rgba(255,255,255,0.25); }
+  .credit { font-size: 0.9em; margin-top: 2em; color: #9fb0a8; }
+  .credit a { color: #c9a6e8; }
+</style>

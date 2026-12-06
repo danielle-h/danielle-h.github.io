@@ -1,0 +1,160 @@
+---
+// Layout of the home page. The text comes from src/content/home.md.
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { frontmatter as home } from '../content/home.md';
+import { getPosts } from '../lib/posts';
+import { sketches } from '../data/sketches';
+import { site } from '../data/site';
+
+const posts = await getPosts();
+const pinned = (home.posts.pinned as string[]).map((u) => posts.find((p) => p.data.permalink === u)).filter((p) => !!p);
+const { hero, apps, tools, music } = home;
+const sk = home.sketches;
+---
+<Base description={home.description}>
+  <!-- Top: text over the live growing vines -->
+  <section class="hero">
+    <iframe class="vines" src="/sketches/vines/?fullscreen=true&maxVines=20" title="Growing vines, a p5.js sketch" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="label">{hero.label}</p>
+      <h1>{hero.heading}</h1>
+      <p class="lede">{hero.text}</p>
+      <p class="hire"><a href={site.professional}>{hero.hire}</a></p>
+      <div class="actions">
+        <a class="btn btn--primary" href="/posts/">Read the posts</a>
+        <a class="btn" href="#apps">Apps &amp; tools</a>
+        <a class="btn" href="#music">Music</a>
+      </div>
+      <p class="caption">
+        {hero.vinesCaption} Here is <a href="https://github.com/danielle-h/danielle-h.github.io/tree/main/docs/processing/vines">the code</a>,
+        a <a href="/sketches/vines/?fullscreen=true&maxVines=20">full-screen version</a> you can
+        <a href="/tools/p5js/2022/12/20/embed-iframe.html">use as a screensaver</a>, and <a href="/sketches/">more sketches</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Apps & games, and online tools -->
+  <section id="apps" class="section">
+    <div class="wrap">
+      <p class="label">{apps.label}</p>
+      <h2>{apps.heading}</h2>
+      <div class="grid">
+        {apps.items.map((a: any) => (
+          <article class="card">
+            <div class="card-media"><img src={a.image} alt="" loading="lazy" /></div>
+            <div class="card-body"><h3><a href={a.url}>{a.title}</a></h3><p>{a.text}</p></div>
+          </article>
+        ))}
+      </div>
+
+      <p id="tools" class="label sub">{tools.label}</p>
+      <h2>{tools.heading}</h2>
+      <div class="grid">
+        {tools.items.map((a: any) => (
+          <article class="card">
+            <div class="card-media"><img src={a.image} alt="" loading="lazy" /></div>
+            <div class="card-body"><h3><a href={a.url}>{a.title}</a></h3><p>{a.text}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sketches -->
+  <section id="sketches" class="section section--alt">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="label">{sk.label}</p>
+          <h2>{sk.heading}</h2>
+          <p class="muted max">{sk.text}</p>
+        </div>
+        <a href="/sketches/">{sk.link}</a>
+      </div>
+      <div class="grid sketch-grid">
+        {sketches.map((s) => (
+          <article class="card">
+            <div class="card-media square"><iframe src={`/sketches/${s.slug}/`} title={s.title} loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
+            <div class="card-body"><h3><a href={`/sketches/${s.slug}/?fullscreen=true`}>{s.title}</a></h3></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Music & videos -->
+  <section id="music" class="section">
+    <div class="wrap">
+      <p class="label">{music.label}</p>
+      <h2>{music.heading}</h2>
+      <p class="muted max">{music.text}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={music.musicChannel}>Music channel</a>
+        <a class="btn" href={music.mainChannel}>Main YouTube page</a>
+      </div>
+      <div class="grid videos">
+        {music.videos.map((v: any) => (
+          <article class="card">
+            <div class="card-media"><img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></div>
+            <div class="card-body"><h3><a href={`https://www.youtube.com/watch?v=${v.id}`}>{v.title}</a></h3><p>{v.text}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pinned posts -->
+  <section id="posts" class="section section--alt">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="label">{home.posts.label}</p>
+          <h2>{home.posts.heading}</h2>
+          <p class="muted max">
+            I blog mostly on <a href="https://danielle-h.medium.com/">Medium</a>. If you're not a Medium member and want to read a paywalled post, please <a href="/contact/">contact me</a>.
+          </p>
+        </div>
+        <a href="/posts/">{home.posts.link}</a>
+      </div>
+      <div class="grid">
+        {pinned.map((p) => <PostCard post={p!} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: min(88vh, 46rem); display: flex; align-items: flex-end; overflow: hidden; background: #000; color: #e6ede9; }
+  .vines { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0) 75%), linear-gradient(0deg, rgba(0,0,0,0.7), rgba(0,0,0,0) 40%); pointer-events: none; }
+  .hero-inner { position: relative; padding-block: 6rem 3rem; }
+  .hero .label { color: var(--mint); }
+  .hero h1 { font-size: clamp(3rem, 8vw, 5.5rem); margin-bottom: 0.3em; color: #fff; }
+  .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); max-width: 34rem; color: #d6e2dc; }
+  .hire a { display: inline-block; max-width: 34rem; padding: 0.7em 1em; border-left: 3px solid var(--lilac); background: rgba(201,166,232,0.1); border-radius: 6px; color: #f0e6f8; text-decoration: none; }
+  .hire a:hover { background: rgba(201,166,232,0.18); color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; }
+  .hero .btn:not(.btn--primary) { color: #e6ede9; border-color: rgba(255,255,255,0.25); }
+  .hero .btn--primary { background: var(--leaf); border-color: var(--leaf); color: #06110d; }
+  .caption { font-size: 0.85rem; color: #93a59d; max-width: 36rem; font-style: italic; margin-top: 2rem; }
+  .caption a { color: var(--mint); }
+
+  .sub { margin-top: 3.5rem; }
+  h2 + .grid, .max + .grid, .actions + .grid { margin-top: 2rem; }
+  .max { max-width: 44rem; }
+  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .head-row > a { font-family: var(--font-mono); font-size: 0.9rem; }
+  .head-row p:last-child { margin-bottom: 0; }
+  .square { aspect-ratio: 1; }
+  .square iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
+  .sketch-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  .videos .card-media { position: relative; }
+  .play { position: absolute; inset: 0; margin: auto; width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,0.6); color: #fff; font-size: 1.1rem; padding-left: 0.2rem; }
+
+  @media (max-width: 760px) {
+    .hero { min-height: 36rem; }
+    .shade { background: linear-gradient(0deg, rgba(0,0,0,0.9) 20%, rgba(0,0,0,0.35) 100%); }
+  }
+</style>

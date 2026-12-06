@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, anchor } from '../../lib/posts';
+
+const posts = await getPosts();
+const categories = [...new Set(posts.flatMap((p) => p.data.categories))].sort();
+---
+<Base title="Posts" description="Posts by Danielle Honigstein about Flutter, Unity, p5.js, tools and more.">
+  <section class="section">
+    <div class="wrap">
+      <p class="label">Writing</p>
+      <h1>Posts</h1>
+      <p class="intro muted">
+        These are my posts on this site. I now post mostly on <a href="https://danielle-h.medium.com/">Medium</a>. If you're not a Medium
+        member and want to read a paywalled post, please <a href="/contact/">contact me</a>.
+      </p>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" class="filter is-active" data-cat="">All</button>
+        {categories.map((c) => <button type="button" class="filter" data-cat={anchor(c)}>{c}</button>)}
+      </div>
+      <div class="grid posts">
+        {posts.map((p) => (
+          <div class="item" data-cats={p.data.categories.map(anchor).join(' ')}><PostCard post={p} /></div>
+        ))}
+      </div>
+      <p class="more"><a href="/categories/">Posts by category</a> · <a href="/tags/">Posts by tag</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const items = document.querySelectorAll<HTMLElement>('.posts .item');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.classList.toggle('is-active', x === b));
+    const cat = b.dataset.cat;
+    items.forEach((it) => { it.hidden = !!cat && !it.dataset.cats!.split(' ').includes(cat); });
+  }));
+</script>
+
+<style>
+  .intro { max-width: 44rem; font-size: 1.1rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0; }
+  .filter { font-family: var(--font-mono); font-size: 0.8rem; padding: 0.35em 0.9em; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .filter:hover { color: var(--accent); border-color: var(--accent); }
+  .filter.is-active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .item { display: flex; }
+  .item > :global(.card) { flex: 1; }
+  .more { margin-top: 2.5rem; font-family: var(--font-mono); font-size: 0.9rem; }
+</style>

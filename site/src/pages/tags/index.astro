@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Grouped from '../../components/Grouped.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+---
+<Base title="Articles by Tag" description="Posts by Danielle Honigstein, by tag.">
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="label">Writing</p>
+      <h1>Articles by tag</h1>
+      <Grouped posts={posts} by="tags" />
+    </div>
+  </section>
+</Base>

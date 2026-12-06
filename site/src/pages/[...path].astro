@@ -1,0 +1,55 @@
+---
+// Blog posts, at their old Jekyll addresses (e.g. /flutter/2023/10/13/mocking-bluetooth-in-flutter-updated.html).
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPosts, postPath, postUrl, formatDate, readingTime, anchor, excerpt, firstImage } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { path: postPath(post) },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+<Base path={postUrl(post)} title={post.data.title} description={post.data.description ?? excerpt(post)} image={firstImage(post)}>
+  <article class="section">
+    <div class="wrap narrow">
+      <header class="post-head">
+        <p class="label">
+          {post.data.categories.map((c, i) => <>{i > 0 && ' · '}<a href={`/categories/#${anchor(c)}`}>{c}</a></>)}
+        </p>
+        <h1>{post.data.title}</h1>
+        <p class="meta">{formatDate(post.data.date)} · {readingTime(post)} min read</p>
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+      {post.data.tags.length > 0 && (
+        <ul class="chips tags">{post.data.tags.map((t) => <li><a href={`/tags/#${anchor(t)}`}>{t}</a></li>)}</ul>
+      )}
+      <nav class="pager" aria-label="More posts">
+        {older ? <a href={postUrl(older)}><span class="label">← Older</span>{older.data.title}</a> : <span />}
+        {newer ? <a class="right" href={postUrl(newer)}><span class="label">Newer →</span>{newer.data.title}</a> : <span />}
+      </nav>
+      <p class="note muted">Questions or comments? <a href="/contact/">Write to me</a>. More of my posts are on <a href="https://danielle-h.medium.com/">Medium</a>.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post-head { margin-bottom: 2.5rem; }
+  .post-head .label a { color: inherit; text-decoration: none; }
+  .post-head .label a:hover { text-decoration: underline; }
+  .meta { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+  .tags { margin-top: 2.5rem; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .pager a { display: flex; flex-direction: column; gap: 0.2rem; color: var(--text); text-decoration: none; font-family: var(--font-display); font-weight: 600; }
+  .pager a:hover { color: var(--accent); }
+  .pager .label { margin: 0; }
+  .pager .right { text-align: right; }
+  .note { margin-top: 2rem; font-size: 0.95rem; }
+</style>

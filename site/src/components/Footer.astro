@@ -1,0 +1,44 @@
+---
+import { nav, socials, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap grid-f">
+    <div class="about">
+      <a href="/" class="brand"><img src="/assets/images/vines.jpg" alt="" width="44" height="44" /> Danielle Honigstein</a>
+      <p>Programmer. Physicist. Musician. Digital artist.</p>
+      <p class="hire">Looking to hire me? My freelance work is at <a href={site.professional}>Honey &amp; Stone</a>.</p>
+    </div>
+    <div>
+      <p class="label">Site</p>
+      <ul>
+        <li><a href="/">Home</a></li>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/categories/">Categories</a></li>
+        <li><a href="/tags/">Tags</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label">Elsewhere</p>
+      <ul>{socials.map((s) => <li><a href={s.url} rel="me">{s.label}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="wrap fine">
+    <p>© {year} Danielle Honigstein · <a href="/feed.xml">RSS</a></p>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--line); background: var(--bg-alt); padding-block: 3rem 1.5rem; margin-top: 0; }
+  .grid-f { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2.5rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.7rem; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--text); text-decoration: none; margin-bottom: 0.75rem; }
+  .brand img { border-radius: 50%; }
+  .about p { color: var(--muted); max-width: 26rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+  ul a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+  ul a:hover { color: var(--accent); }
+  .fine { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .fine p { margin: 0; }
+  .fine a { color: var(--muted); }
+  @media (max-width: 760px) { .grid-f { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+</style>

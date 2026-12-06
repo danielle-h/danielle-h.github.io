@@ -1,0 +1,32 @@
+---
+// /so-demo.html — demo of text over the growing vines background, linked from a Stack Overflow answer. Keep it working as is.
+import Base from '../layouts/Base.astro';
+import { P5 } from '../data/sketches';
+---
+<Base path="/so-demo.html" title="Vines background demo" description="Demo: text over a p5.js sketch used as a page background.">
+  <Fragment slot="head">
+    <script is:inline src={P5}></script>
+    <script is:inline type="text/javascript" src="/processing/vines/vine.js"></script>
+    <script is:inline type="text/javascript" src="/processing/vines/flower.js"></script>
+    <script is:inline type="text/javascript" src="/processing/vines/leaf.js"></script>
+  </Fragment>
+  <div class="wrapper">
+    <div id="sketch-holder">
+      <script is:inline type="text/javascript" src="/processing/vines/growing-vines.js?fullscreen=true"></script>
+    </div>
+    <div class="wrap narrow content">
+      <h1>Welcome!</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* As on the old page: the sketch sits behind the text, at the bottom of the wrapper. */
+  .wrapper { position: relative; overflow: hidden; background: #000; min-height: 80vh; isolation: isolate; }
+  #sketch-holder { position: absolute; bottom: 0; left: 0; z-index: -1; }
+  .content { padding-block: 4rem; color: #fff; }
+  .content h1 { color: #fff; }
+</style>

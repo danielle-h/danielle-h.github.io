@@ -1,0 +1,20 @@
+---
+import { type Post, postUrl, firstImage, excerpt, formatDate, readingTime } from '../lib/posts';
+interface Props { post: Post; showExcerpt?: boolean }
+const { post, showExcerpt = true } = Astro.props;
+const img = firstImage(post);
+---
+<article class="card">
+  <div class="card-media">
+    {img ? <img src={img} alt="" loading="lazy" /> : <img src="/assets/images/vines-separator.png" alt="" loading="lazy" class="placeholder" />}
+  </div>
+  <div class="card-body">
+    <p class="meta">{formatDate(post.data.date)} · {readingTime(post)} min read</p>
+    <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+    {showExcerpt && <p>{excerpt(post)}</p>}
+  </div>
+</article>
+
+<style>
+  .placeholder { object-fit: contain !important; padding: 1.5rem; }
+</style>

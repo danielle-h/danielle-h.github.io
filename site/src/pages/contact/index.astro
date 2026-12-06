@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+<Base title="Contact" description="Questions about a post, a tool or a sketch? Write to Danielle Honigstein.">
+  <Fragment slot="head">
+    <script is:inline src="https://code.jquery.com/jquery-3.6.2.slim.js" integrity="sha256-OflJKW8Z8amEUuCaflBZJ4GOg4+JnNh9JdVfoV+6biw=" crossorigin="anonymous"></script>
+    <script is:inline type="text/javascript" src="/js/contact-us.js"></script>
+    <script is:inline src="https://web3forms.com/client/script.js" async defer></script>
+  </Fragment>
+  <section class="section">
+    <div class="wrap grid-c">
+      <div>
+        <p class="label">Contact</p>
+        <h1>Write to me</h1>
+        <p class="lede muted">Questions about a post, a tool or a sketch? Write to me here. For freelance work, please use the <a href={`${site.professional}/contact/`}>Honey &amp; Stone contact page</a>.</p>
+        <figure>
+          <img src="/assets/images/diffusion-wide.png" alt="Diffusion" />
+          <figcaption><a href="/p5js/2022/12/14/space-clouds.html">Diffusion simulation</a> image in Processing/p5js.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <form id="contact-form" method="POST" class="form">
+          <input type="hidden" name="access_key" value={site.formKey} />
+          <input type="hidden" name="subject" value="Message from danielle-honig.com" />
+          <label for="nameInput">Name</label>
+          <input type="text" name="name" id="nameInput" placeholder="my name" required autocomplete="name" />
+          <label for="emailInput">Email address</label>
+          <input type="email" name="email" id="emailInput" placeholder="name@example.com" required autocomplete="email" />
+          <label for="messageInput">Message</label>
+          <textarea name="message" id="messageInput" rows="6" required></textarea>
+          <div class="h-captcha" data-captcha="true"></div>
+          <button type="submit" class="btn btn--primary">Submit</button>
+          <div id="form-result" role="status"></div>
+        </form>
+        <p class="small muted">Powered by <a href="https://web3forms.com/">Web3Forms</a>. Want to know how I created the form? Full tutorial <a href="https://medium.com/@dsavir-h/contact-form-for-static-site-with-web3forms-575ee166732">here</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid-c { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .lede { font-size: 1.15rem; }
+  figure { margin: 2rem 0 0; }
+  figure img { border-radius: var(--radius); display: block; }
+  figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.5rem; }
+  .form { display: grid; gap: 0.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  label { font-family: var(--font-mono); font-size: 0.82rem; margin-top: 0.6rem; }
+  input, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.7em 0.8em; width: 100%; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  button { justify-self: start; margin-top: 1rem; cursor: pointer; }
+  #form-result { margin-top: 0.5rem; }
+  #form-result:global(.notice--success) { color: var(--accent); }
+  #form-result:global(.notice--warning), #form-result:global(.notice--danger) { color: #f08a8a; }
+  .small { font-size: 0.88rem; margin-top: 1rem; }
+  @media (max-width: 860px) { .grid-c { grid-template-columns: 1fr; } }
+</style>

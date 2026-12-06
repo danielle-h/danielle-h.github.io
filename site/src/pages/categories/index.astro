@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Grouped from '../../components/Grouped.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+---
+<Base title="Articles by Category" description="Posts by Danielle Honigstein, by category.">
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="label">Writing</p>
+      <h1>Articles by category</h1>
+      <p class="muted">I now mostly post on <a href="https://danielle-h.medium.com/">Medium</a>. If you're not a Medium member and want to read a paywalled post, please <a href="/contact/">contact me</a>.</p>
+      <Grouped posts={posts} by="categories" />
+    </div>
+  </section>
+</Base>

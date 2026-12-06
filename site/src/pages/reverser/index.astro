@@ -1,0 +1,28 @@
+---
+// /reverser/ — the Reverser web app runs from public/reverser/index2.html (unchanged), shown here in a frame.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Reverser" description="multiline text reverser in flutter" image="/assets/images/reverser-screenshot.jpg">
+  <section class="section">
+    <div class="wrap">
+      <p class="label">Online tool</p>
+      <h1>Reverser</h1>
+      <iframe src="/reverser/index2.html" title="Reverser app"></iframe>
+      <div class="narrow text">
+        <p>Reverses multiline text, line by line, with an option to copy results to clipboard.</p>
+        <p>This is meant for use with RTL challenged apps that reverse RTL text. Reverser
+          helps you put the already reversed text in the app to get the results you want.</p>
+        <p>Also <a href="https://play.google.com/store/apps/details?id=com.honeystone.reverser">free</a> on Google Play.
+          Written in Flutter. Source code available on <a href="https://github.com/danielle-h/reverser">GitHub</a>.
+          See the <a href="/reverser-privacy/">privacy policy</a>.</p>
+        <p class="muted"><i>Reverser is no longer actively maintained.</i></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  iframe { width: 100%; height: 45vw; max-height: 44rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; margin-top: 1rem; }
+  .text { margin-top: 2rem; padding-inline: 0; }
+  @media (max-width: 768px) { iframe { height: 500px; } }
+</style>

@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sketches } from '../../data/sketches';
+---
+<Base title="p5.js Sketches" description="p5.js sketches by Danielle Honigstein, free to embed in your own site with attribution.">
+  <section class="section">
+    <div class="wrap">
+      <p class="label">Generative art</p>
+      <h1>p5.js sketches</h1>
+      <p class="intro muted">
+        Here are all my sketches, with their URL parameters. You can <a href="/tools/p5js/2022/12/20/embed-iframe.html">embed them in an iFrame</a>
+        and use them in your own websites. All are free for personal and commercial use with attribution
+        (<a href="https://opensource.org/licenses/BSD-3-Clause">BSD 3-clause license</a>).
+      </p>
+      <div class="sketches">
+        {sketches.map((s) => (
+          <article class="sketch">
+            <div class="frame">
+              <iframe scrolling="no" src={`/sketches/${s.slug}/`} width="400" height="400" title={s.title} loading="lazy"></iframe>
+            </div>
+            <div class="info">
+              <h2><a href={`/sketches/${s.slug}/?fullscreen=true`}>{s.title}</a></h2>
+              <p class="label">URL parameters</p>
+              <dl>
+                {s.parameters.map((p) => (<><dt>{p.name}</dt><dd>{p.description}</dd></>))}
+              </dl>
+              <p class="links">
+                <a class="btn" href={`/sketches/${s.slug}/?fullscreen=true`}>Full screen</a>
+                <a class="btn" href={`https://github.com/danielle-h/danielle-h.github.io/tree/main/site/public${s.main.substring(0, s.main.lastIndexOf('/'))}`}>Code</a>
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { max-width: 46rem; font-size: 1.1rem; }
+  .sketches { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+  .sketch { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .frame { width: 400px; max-width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #000; }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .info h2 { font-size: 1.6rem; }
+  .info h2 a { color: var(--text); text-decoration: none; }
+  .info h2 a:hover { color: var(--accent); }
+  dl { margin: 0 0 1.5rem; }
+  dt { font-family: var(--font-mono); font-size: 0.88rem; color: var(--accent-2); margin-top: 0.6rem; }
+  dd { margin: 0.1rem 0 0; color: var(--muted); }
+  .links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  @media (max-width: 760px) { .sketch { grid-template-columns: 1fr; } .frame { width: 100%; } }
+</style>

@@ -1,0 +1,59 @@
+---
+// /int-array-converter.html — the int <-> byte array tool. The logic is in public/js/convert.js (unchanged).
+import Base from '../layouts/Base.astro';
+---
+<Base path="/int-array-converter.html" title="Int to byte array converter (and vice versa)" description="Int to byte array converter and vice versa. hex or decimal bytes.">
+  <Fragment slot="head">
+    <script is:inline src="https://code.jquery.com/jquery-3.6.2.slim.js" integrity="sha256-OflJKW8Z8amEUuCaflBZJ4GOg4+JnNh9JdVfoV+6biw=" crossorigin="anonymous"></script>
+    <script is:inline type="text/javascript" src="/js/convert.js"></script>
+  </Fragment>
+  <section class="section">
+    <div class="wrap narrow tool">
+      <p class="label">Online tool</p>
+      <h1>Int to byte array converter (and vice versa)</h1>
+      <p class="muted">
+        Enter the byte array on top (choose hex or decimal format). Convert down to turn to an int (64 bits).
+        Alternatively, enter the int on the bottom, and click Convert Up to turn into byte array. For an explanation of the code, click
+        <a href="/tools/2023/12/01/int-to-byte-array-converter.html">here</a>.
+      </p>
+      <p class="muted">Byte array is Big-Endian, unsigned ints.</p>
+
+      <div class="bytes">
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+          <label class="byte"><span>{i}</span><input type="text" id={`byte${i}`} inputmode="numeric" /></label>
+        ))}
+        <select id="byteFormat" aria-label="Byte format">
+          <option value="decimal">Decimal</option>
+          <option value="hex">Hex</option>
+        </select>
+      </div>
+      <div class="buttons">
+        <button type="button" id="convertToInt" class="btn btn--primary">Convert down ↓</button>
+        <button type="button" id="clear" class="btn">Clear</button>
+        <button type="button" id="convertToArray" class="btn btn--primary">Convert up ↑</button>
+      </div>
+      <label class="int"><span>Int</span><input type="text" id="result" /></label>
+
+      <p class="thanks">Found it useful?</p>
+      <div class="bmc">
+        <script is:inline type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button"
+          data-slug="369WkrTTU6" data-color="#000000" data-emoji="🍫" data-font="Cookie" data-text="Buy me a hot chocolate"
+          data-outline-color="#ffffff" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bytes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 2rem; }
+  .byte, .int { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+  .byte span, .int span { display: grid; place-items: center; padding: 0 0.7rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); background: var(--bg-alt); border-right: 1px solid var(--line); }
+  input, select { font: inherit; font-family: var(--font-mono); color: var(--text); background: transparent; border: 0; padding: 0.6em 0.7em; width: 100%; min-width: 0; }
+  select { grid-column: 1 / -1; justify-self: end; width: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.5rem 0; }
+  .buttons .btn { cursor: pointer; }
+  .thanks { text-align: center; margin-top: 4rem; font-style: italic; color: var(--muted); }
+  .bmc { display: flex; justify-content: center; }
+  @media (max-width: 520px) { .bytes { grid-template-columns: repeat(2, 1fr); } }
+</style>
