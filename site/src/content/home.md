@@ -16,10 +16,10 @@ hero:
 # ── Apps & games ──
 apps:
   label: Apps & games
-  heading: Things you can play with
+  heading: Try them out
   items:
     - title: Auto Traveler's Prayer
-      text: A traveler's prayer (tefilat haderech) app that plays a timed audio recording when a trip starts. Android only.
+      text: Reads the traveler's prayer (tefilat haderech) aloud at the time you choose, so drivers never have to stop the car to say it. Android only.
       image: /assets/images/tefilat.png
       url: https://play.google.com/store/apps/details?id=com.honeystone.tefilat_haderech
     - title: Space Short
