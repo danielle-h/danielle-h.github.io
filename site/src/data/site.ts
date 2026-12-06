@@ -17,6 +17,8 @@ export const socials = [
   { label: 'Medium', url: 'https://danielle-h.medium.com/' },
   { label: 'YouTube', url: 'https://www.youtube.com/@daniellehonigstein3903' },
   { label: 'Music', url: 'https://www.youtube.com/@DanielleHonigsteinMusic' },
+  { label: 'Pixabay', url: 'https://pixabay.com/users/dhonig-6088952/' },
+  { label: 'Adobe Stock', url: 'https://stock.adobe.com/il/contributor/213709630/Danielle-H' },
   { label: 'GitHub', url: 'https://github.com/danielle-h/' },
   { label: 'GitLab', url: 'https://gitlab.com/dsavir' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/danielle-honigstein-a502bb27/' },
