@@ -26,8 +26,8 @@ const sk = home.sketches;
         <a class="btn" href="#music">Music</a>
       </div>
       <p class="caption">
-        {hero.vinesCaption} Here is <a href="https://github.com/danielle-h/danielle-h.github.io/tree/main/docs/processing/vines">the code</a>,
-        a <a href="/sketches/vines/?fullscreen=true&maxVines=20">full-screen version</a> you can
+        {hero.vinesCaption} Here is <a href="https://github.com/danielle-h/danielle-h.github.io/tree/main/docs/processing/vines" target="_blank" rel="noopener">the code</a>,
+        a <a href="/sketches/vines/?fullscreen=true&maxVines=20" target="_blank" rel="noopener">full-screen version</a> you can
         <a href="/tools/p5js/2022/12/20/embed-iframe.html">use as a screensaver</a>, and <a href="/sketches/">more sketches</a>.
       </p>
     </div>
@@ -83,7 +83,7 @@ const sk = home.sketches;
         {sketches.map((s) => (
           <article class="card">
             <div class="card-media square"><iframe src={`/sketches/${s.slug}/`} title={s.title} loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
-            <div class="card-body"><h3><a href={`/sketches/${s.slug}/?fullscreen=true`}>{s.title}</a></h3></div>
+            <div class="card-body"><h3><a href={`/sketches/${s.slug}/?fullscreen=true`} target="_blank" rel="noopener">{s.title}</a></h3></div>
           </article>
         ))}
       </div>
