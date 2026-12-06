@@ -90,7 +90,7 @@ const sk = home.sketches;
     </div>
   </section>
 
-  <!-- Music & videos -->
+  <!-- Music -->
   <section id="music" class="section">
     <div class="wrap">
       <p class="label">{music.label}</p>
@@ -100,14 +100,19 @@ const sk = home.sketches;
         <a class="btn btn--primary" href={music.musicChannel}>Music channel</a>
         <a class="btn" href={music.mainChannel}>Main YouTube page</a>
       </div>
-      <div class="grid videos">
-        {music.videos.map((v: any) => (
-          <article class="card">
-            <div class="card-media"><img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></div>
-            <div class="card-body"><h3><a href={`https://www.youtube.com/watch?v=${v.id}`}>{v.title}</a></h3><p>{v.text}</p></div>
-          </article>
-        ))}
-      </div>
+      {[[music.newLabel, music.videos], [music.olderLabel, music.older]].map(([label, list]: any) => (
+        <>
+          <h3 class="row-label">{label}</h3>
+          <div class="grid videos">
+            {list.map((v: any) => (
+              <article class="card">
+                <div class="card-media"><img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" /><span class="play" aria-hidden="true">▶</span></div>
+                <div class="card-body"><h3><a href={`https://www.youtube.com/watch?v=${v.id}`}>{v.title}</a></h3>{v.text && <p>{v.text}</p>}</div>
+              </article>
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -160,6 +165,7 @@ const sk = home.sketches;
   .square { aspect-ratio: 1; }
   .square iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
   .sketch-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  .row-label { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 1rem; }
   .videos .card-media { position: relative; }
   .play { position: absolute; inset: 0; margin: auto; width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,0.6); color: #fff; font-size: 1.1rem; padding-left: 0.2rem; }
 

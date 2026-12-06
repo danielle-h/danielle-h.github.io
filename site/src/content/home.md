@@ -48,23 +48,39 @@ sketches:
   text: "All my sketches are free for personal and commercial use with attribution. You can embed them in your own site, or use them as a screensaver."
   link: All sketches and their settings →
 
-# ── Music & videos ──
+# ── Music ──
 music:
-  label: Music & videos
+  label: Music
   heading: I also sing and play the piano
-  text: "My new music is on my music channel on YouTube. Older songs and coding videos are on my main YouTube page, many of them with visuals made in Processing."
+  text: "My new music is on my music channel on YouTube. Older songs are on my main YouTube page, some of them with visuals I coded in Processing."
   musicChannel: https://www.youtube.com/@DanielleHonigsteinMusic
   mainChannel: https://www.youtube.com/@daniellehonigstein3903
+  # Two rows of videos: newest first, then earlier songs. text is optional.
+  newLabel: New
   videos:
-    - title: Nothing else matters piano cover and video
-      text: "This unites some of my favorite subjects: Singing, piano, Metallica, and programming (Processing)."
+    - title: Believer
+      text: Imagine Dragons cover.
+      id: H_Q2MuM22g0
+    - title: Toxic
+      text: Cover.
+      id: qAp6vebMwUU
+    - title: מענה קולי
+      text: Cover of HaChatzer HaAchorit.
+      id: x5eAtjcLq5g
+  olderLabel: Earlier songs
+  older:
+    - title: Nothing Else Matters
+      text: "Piano cover. This unites some of my favorite subjects: Singing, piano, Metallica, and programming (Processing)."
       id: A_dMCVJ7tUE
-    - title: Slide in animations in Flutter
-      text: How to enhance your column of widgets with that little extra that adds a lot of cool.
-      id: bcdVxweFhzI
-    - title: Flower and Candle Animation (Flutter)
-      text: A follow-along animation for the flower and candle breathing exercise for children to relieve anxiety.
-      id: mSKDRyqCIrI
+    - title: I Need
+      text: Video made with Animaker and Processing.
+      id: fUEZRcjXwNU
+    - title: Clouds (עננים)
+      text: Video made with Processing.
+      id: 0BVqFYParRs
+    - title: Morning Song of Senlin
+      text: Conrad Aiken.
+      id: ZTPJz3taQXc
 
 # ── Pinned posts (by address) ──
 posts:
