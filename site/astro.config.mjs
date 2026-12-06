@@ -7,7 +7,7 @@ export default defineConfig({
   build: { format: 'preserve' },
   trailingSlash: 'ignore',
   markdown: {
-    smartypants: false,
+    smartypants: true,
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
 });

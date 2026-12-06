@@ -37,7 +37,7 @@ Once you have created a session, it will appear as a card on your Home screen.
 3.  **Breathe:** Follow the on-screen animation and countdown timer. The progress bar at the bottom shows how much of the session is remaining.
 4.  **Stop:** If you need to end early, simply use your device's **Back** button to return to the Home screen.
 
-![alt text](/inhale-studio/session information.png)
+![alt text](</inhale-studio/session information.png>)
 
 **Note:** If the app doesn't start after you hit save, look for red error messages; the screen will automatically scroll to any invalid fields.
 
