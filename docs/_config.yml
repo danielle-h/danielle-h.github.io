@@ -69,6 +69,9 @@ tag_archive_path: "/tags/#"
 
 # Footer Links
 footer_links:
+  - title: Honey & Stone
+    url: https://honey-and-stone.com
+    icon: fas fa-briefcase
   - title: GitLab
     url: https://gitlab.com/dsavir
     icon: fab fa-gitlab
@@ -76,7 +79,7 @@ footer_links:
     url: https://www.linkedin.com/in/danielle-honigstein-a502bb27/
     icon: fab fa-linkedin
   - title: Medium
-    url: https://dsavir-h.medium.com/
+    url: https://danielle-h.medium.com/
     icon: fab fa-medium
   - title: GitHub
     url: https://github.com/danielle-h/

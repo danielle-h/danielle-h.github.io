@@ -1,16 +1,14 @@
 - title: Home
   url: /
+- title: Apps & tools
+  url: /#apps
 - title: Sketches
   url: /sketches/
-- title: Space Short
-  url: /space-short
-- title: Int<->Array Converter
-  url: /int-array-converter
-- title: Reverser
-  url: /reverser
 - title: Posts
   url: /categories/
-- title: Contact
-  url: /contact/
 - title: About
   url: /about/
+- title: Contact
+  url: /contact/
+- title: Honey & Stone →
+  url: https://honey-and-stone.com
