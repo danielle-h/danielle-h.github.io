@@ -1,14 +1,11 @@
 {
-    "name": "",
-    "short_name": "",
+    "name": "Danielle Honigstein",
+    "short_name": "Danielle H",
     "icons": [
-        {
-            "src": "/android-chrome-144x144.png",
-            "sizes": "144x144",
-            "type": "image/png"
-        }
+        { "src": "/assets/favicon/android-chrome-144x144.png", "sizes": "144x144", "type": "image/png" },
+        { "src": "/assets/favicon/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
     ],
-    "theme_color": "#333333",
-    "background_color": "#333333",
+    "theme_color": "#0b0f0e",
+    "background_color": "#0b0f0e",
     "display": "standalone"
 }
