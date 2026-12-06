@@ -3,7 +3,8 @@
 // Animation inspired by Ethereal Loop (credited and linked below).
 import Base from '../layouts/Base.astro';
 ---
-<Base path="/404.html" title="Page not found" bare>
+<Base path="/404.html" title="Page not found">
+  <section class="rain-band">
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="overlay" aria-hidden="true"></div>
   <div class="container">
@@ -19,6 +20,7 @@ import Base from '../layouts/Base.astro';
       Animation from <a href="https://ethereal-loop.github.io/?animation=8xlf-12" target="_blank" rel="noopener">Ethereal Loop</a> — awesome visuals paired with great music.
     </p>
   </div>
+  </section>
 </Base>
 
 <script is:inline>
@@ -26,8 +28,9 @@ import Base from '../layouts/Base.astro';
     const canvas = document.getElementById('rain');
     const ctx = canvas.getContext('2d');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
+    const band = canvas.parentElement;
+    let w = (canvas.width = band.clientWidth);
+    let h = (canvas.height = band.clientHeight);
     // Vines palette: leaf green, teal, mint, lilac and blossom.
     const hues = [[158, 60, 55], [168, 66, 40], [104, 70, 80], [275, 60, 78], [323, 52, 82]];
 
@@ -68,7 +71,7 @@ import Base from '../layouts/Base.astro';
     }
     function animate() { frame(); requestAnimationFrame(animate); }
 
-    window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+    window.addEventListener('resize', () => { w = canvas.width = band.clientWidth; h = canvas.height = band.clientHeight; });
 
     if (still) {
       ctx.fillStyle = '#0b0f0e';
@@ -81,10 +84,10 @@ import Base from '../layouts/Base.astro';
 </script>
 
 <style>
-  :global(body) { background: #0b0f0e; color: #e6ede9; overflow: hidden; }
-  canvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
-  .overlay { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: linear-gradient(to bottom, rgba(11,15,14,0) 80%, rgba(11,15,14,0.8)); }
-  .container { position: relative; z-index: 1; margin: 10vh auto; max-width: 600px; padding: 0 1rem; text-align: center; }
+  .rain-band { position: relative; overflow: hidden; background: #0b0f0e; color: #e6ede9; min-height: calc(100vh - 4rem); display: flex; align-items: center; }
+  canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
+  .overlay { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: linear-gradient(to bottom, rgba(11,15,14,0) 80%, rgba(11,15,14,0.8)); }
+  .container { position: relative; z-index: 1; margin: 0 auto; max-width: 600px; padding: 3rem 1rem; text-align: center; }
   h1 { font-size: clamp(5rem, 18vw, 9rem); margin: 0.3em 0 0.1em; color: #fff; text-shadow: 0 0 40px rgba(63, 207, 157, 0.35); }
   p { font-size: 1.2em; }
   .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
