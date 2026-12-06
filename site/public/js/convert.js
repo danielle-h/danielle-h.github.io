@@ -1,10 +1,10 @@
-// transforms an 8-but byte array into an int64
+// transforms an 8-byte array into an unsigned int64
 function fromBytesInt64(bytes) {
   const { buffer } = new Uint8Array(bytes);
 
   const dataview = new DataView(buffer);
 
-  val = dataview.getBigInt64(0);
+  val = dataview.getBigUint64(0);
 
   return val;
 }
@@ -15,7 +15,7 @@ function toBytesInt64(num) {
 
   view = new DataView(arr);
 
-  view.setBigInt64(0, num, false); // byteOffset = 0; litteEndian = false
+  view.setBigUint64(0, num, false); // byteOffset = 0; litteEndian = false
 
   arr = new Uint8Array(arr);
 

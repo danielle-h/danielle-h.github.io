@@ -33,6 +33,8 @@ So I created it, using HTML & JavaScript, and uploaded it on [my site](https://d
 
 ## HTML
 
+_Update (2026): the converter page has since moved to the site's new design, without Bootstrap. The layout and the input ids are the same, and the JavaScript below is still what runs on the page. The code here still works as a standalone page._
+
 First the headers: Bootstrap, JQuery, custom css and javscript:
 
 ```html
@@ -122,12 +124,14 @@ First row is the byte inputs and the converter. Second row has three buttons. Th
 
 Now to have the nice HTML actually do something:
 
+_Update (2026): the bytes are now read as an unsigned number (`getBigUint64` and `setBigUint64`), so 8 × `ff` gives 18446744073709551615 rather than -1._
+
 ```javascript
-// transforms an 8-but byte array into an int64
+// transforms an 8-byte array into an unsigned int64
 function fromBytesInt64(bytes) {
   const { buffer } = new Uint8Array(bytes);
   const dataview = new DataView(buffer);
-  val = dataview.getBigInt64(0);
+  val = dataview.getBigUint64(0);
   return val;
 }
 
@@ -135,7 +139,7 @@ function fromBytesInt64(bytes) {
 function toBytesInt64(num) {
   arr = new ArrayBuffer(8);
   view = new DataView(arr);
-  view.setBigInt64(0, num, false); // byteOffset = 0; litteEndian = false
+  view.setBigUint64(0, num, false); // byteOffset = 0; litteEndian = false
   arr = new Uint8Array(arr);
   return arr;
 }
@@ -205,9 +209,9 @@ Works great!
 
 Now let’s get back to debugging that pesky timestamp :)
 
-What tools do you use? For what do you use them? Have you created tools? Let me know in the comments.
+What tools do you use? For what do you use them? Have you created tools? [Let me know](/contact/).
 
-_Check out the converter_ [_here_](https://danielle-honig.com/int-array-converter)_. Full code on_ [_GitHub_](https://github.com/danielle-h/danielle-h.github.io/blob/main/docs/int-array-converter.html)_._
+_Check out the converter_ [_here_](https://danielle-honig.com/int-array-converter)_. Full code on_ [_GitHub_](https://github.com/danielle-h/danielle-h.github.io/blob/main/site/src/pages/int-array-converter.astro) _(the JavaScript is in_ [_convert.js_](https://github.com/danielle-h/danielle-h.github.io/blob/main/site/public/js/convert.js)_)__._
 
 <hr/>
 
