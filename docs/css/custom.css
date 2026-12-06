@@ -49,3 +49,11 @@ span.bmc-btn-text {
 .entry {
   padding-top: 2rem;
 }
+
+/* Link to the professional site, under the sketch on the home page. */
+.hire-note {
+  padding: 0.8em 1.2em;
+  border-left: 4px solid #932768;
+  background: rgba(147, 39, 104, 0.07);
+  border-radius: 4px;
+}
