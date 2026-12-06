@@ -87,6 +87,9 @@ footer_links:
   - title: YouTube
     url: https://www.youtube.com/@daniellehonigstein3903
     icon: fab fa-youtube
+  - title: Music
+    url: https://www.youtube.com/@DanielleHonigsteinMusic
+    icon: fas fa-music
 
 # Exclude from processing.
 # The following items will not be processed, by default.

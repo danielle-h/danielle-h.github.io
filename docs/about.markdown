@@ -28,7 +28,7 @@ These days I'm a freelance developer. My professional work, and how to hire me, 
 
 I taught Computer Science at a high school for two years, and I loved teaching. I still co-teach an introductory course on lab automation at the Weizmann Institute as an external lecturer, and give talks and workshops whenever I can.
 
-I also sing and play the piano. I have some songs on [YouTube](https://www.youtube.com/playlist?list=PL7-r1kUHMs_zUdbzpRfdPoJ0yGWucOe8H), most of them with videos at least partially done in Processing. The site also has p5.js sketches, all my sketches are free for commercial and personal use with attribution ([BSD 3-clause license](https://opensource.org/licenses/BSD-3-Clause)).
+I also sing and play the piano. My new music is on my [music channel](https://www.youtube.com/@DanielleHonigsteinMusic) on YouTube. Older songs are in [this playlist](https://www.youtube.com/playlist?list=PL7-r1kUHMs_zUdbzpRfdPoJ0yGWucOe8H), most of them with videos at least partially done in Processing. The site also has p5.js sketches, all my sketches are free for commercial and personal use with attribution ([BSD 3-clause license](https://opensource.org/licenses/BSD-3-Clause)).
 
 I'm married with 3 awesome kids.
 
