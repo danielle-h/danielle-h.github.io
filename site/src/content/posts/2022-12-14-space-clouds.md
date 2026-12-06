@@ -14,7 +14,7 @@ You can see the results below and play with the parameters. <!--more-->
 
 When the `diffusion speed` (the size of the step each particle takes) is small, the result looks like diffusion of ink on paper (not water, unfortunately). When the speed is around 5, after a few seconds you get something similar to space clouds. When it is 10, you get colorful dust clouds. For the ink spreading in water effect I need to also simulate micro-currents etc. haven't gotten there yet :)
 
-You can play with the speed, the number of drops, and the colors below. Each Diffusing Drop is color 1 with a probability of 0.5 and color 2 otherwise. The p5.js code for the sketch is available in the [site repository](https://github.com/danielle-h/danielle-h.github.io/tree/main/docs/processing/diffusion). You can also embed it in your site or web-screensaver by using this [link](/sketches/diffusion/?fullScreen=true) with the following optional parameters:
+You can play with the speed, the number of drops, and the colors below. Each Diffusing Drop is color 1 with a probability of 0.5 and color 2 otherwise. The p5.js code for the sketch is available in the [site repository](https://github.com/danielle-h/danielle-h.github.io/tree/main/site/public/processing/diffusion). You can also embed it in your site or web-screensaver by using this [link](/sketches/diffusion/?fullScreen=true) with the following optional parameters:
 - `diffusionSpeed` the speed of the diffusion
 - `numDrops` the number of diffusing drops
 - `runTime` the amount of time (in ms) that the sketch will run before resetting.  
