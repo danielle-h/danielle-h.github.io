@@ -5,7 +5,7 @@
 
 description: Projects, tools, videos, and posts by Danielle Honigstein
 
-# ── Top of the page, over the growing vines ──
+# ── Top of the page. heading, text: over the growing vines. label, hire: in the strip just below. vinesCaption: opens the p5.js sketches section ──
 hero:
   label: Programmer · Physicist · Musician · Digital artist
   heading: Welcome!
