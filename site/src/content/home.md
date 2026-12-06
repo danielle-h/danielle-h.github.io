@@ -48,6 +48,52 @@ sketches:
   text: "All my sketches are free for personal and commercial use with attribution. You can embed them in your own site, or use them as a screensaver."
   link: All sketches and their settings →
 
+# ── Photography ──
+# where: adobe (paid) or pixabay (free). The image files are small web copies in public/assets/images/photos/.
+photos:
+  label: Photography
+  heading: I also take photos
+  text: "Some are free to use on Pixabay, others can be licensed on Adobe Stock."
+  pixabay: https://pixabay.com/users/dhonig-6088952/
+  adobe: https://stock.adobe.com/il/contributor/213709630/Danielle-H
+  items:
+    - title: Damselfly on a rock
+      image: /assets/images/photos/damselfly.webp
+      where: adobe
+      url: https://stock.adobe.com/il/images/orange-winged-damselfly-with-green-body-perched-on-a-rock-in-a-sunny-stream-close-up/2253313057
+    - title: Lupines
+      image: /assets/images/photos/lupines.webp
+      where: pixabay
+      url: https://pixabay.com/photos/spring-nature-lupines-purple-10169348/
+    - title: Storm clouds at sunset
+      image: /assets/images/photos/sunset.webp
+      where: adobe
+      url: https://stock.adobe.com/il/images/dramatic-orange-sunset-sky-with-dark-storm-clouds-over-a-calm-tropical-sea-island-and-boulder-silhouettes-on-the-horizon/2245722195
+    - title: Bulbul on a branch
+      image: /assets/images/photos/bulbul.webp
+      where: pixabay
+      url: https://pixabay.com/photos/bird-branch-nature-bulbul-leaves-8413775/
+    - title: Halberd fern
+      image: /assets/images/photos/fern.webp
+      where: adobe
+      url: https://stock.adobe.com/il/images/halberd-fern-frond-with-raised-bumps-of-sori-on-the-upper-surface-tectaria-against-a-dark-forest-background/2266433969
+    - title: Plumbago
+      image: /assets/images/photos/plumbago.webp
+      where: pixabay
+      url: https://pixabay.com/photos/blue-circle-ring-nature-plumbago-8413774/
+    - title: Blue hour on the beach
+      image: /assets/images/photos/bluehour.webp
+      where: adobe
+      url: https://stock.adobe.com/il/images/calm-blue-hour-seascape-with-pastel-pink-and-blue-clouds-granite-boulders-on-a-tropical-beach-and-a-distant-island/2245721719
+    - title: Droplets on a stem
+      image: /assets/images/photos/droplets.webp
+      where: pixabay
+      url: https://pixabay.com/photos/water-nature-droplet-leaves-fresh-9539556/
+    - title: Nature reclaiming metal
+      image: /assets/images/photos/spring.webp
+      where: adobe
+      url: https://stock.adobe.com/il/images/rusty-coiled-wire-spring-overgrown-by-a-broken-tree-branch-nature-reclaiming-metal-dark-forest-background/2266434031
+
 # ── Music ──
 music:
   label: Music

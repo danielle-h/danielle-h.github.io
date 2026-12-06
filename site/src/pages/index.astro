@@ -9,7 +9,7 @@ import { site } from '../data/site';
 
 const posts = await getPosts();
 const pinned = (home.posts.pinned as string[]).map((u) => posts.find((p) => p.data.permalink === u)).filter((p) => !!p);
-const { hero, apps, tools, music } = home;
+const { hero, apps, tools, music, photos } = home;
 const sk = home.sketches;
 ---
 <Base description={home.description}>
@@ -90,8 +90,32 @@ const sk = home.sketches;
     </div>
   </section>
 
+  <!-- Photography -->
+  <section id="photos" class="section">
+    <div class="wrap">
+      <p class="label">{photos.label}</p>
+      <h2>{photos.heading}</h2>
+      <p class="muted max">{photos.text}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={photos.pixabay} target="_blank" rel="noopener">Free on Pixabay</a>
+        <a class="btn" href={photos.adobe} target="_blank" rel="noopener">License on Adobe Stock</a>
+      </div>
+      <div class="grid photos">
+        {photos.items.map((p: any) => (
+          <article class="card photo">
+            <div class="card-media"><img src={p.image} alt={p.title} loading="lazy" /></div>
+            <div class="card-body">
+              <h3><a href={p.url} target="_blank" rel="noopener">{p.title}</a></h3>
+              <span class={`tag tag--${p.where}`}>{p.where === 'adobe' ? 'Adobe Stock' : 'Free · Pixabay'}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Music -->
-  <section id="music" class="section">
+  <section id="music" class="section section--alt">
     <div class="wrap">
       <p class="label">{music.label}</p>
       <h2>{music.heading}</h2>
@@ -117,7 +141,7 @@ const sk = home.sketches;
   </section>
 
   <!-- Pinned posts -->
-  <section id="posts" class="section section--alt">
+  <section id="posts" class="section">
     <div class="wrap">
       <div class="head-row">
         <div>
@@ -166,6 +190,13 @@ const sk = home.sketches;
   .square iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
   .sketch-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
   .row-label { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 1rem; }
+  .photo .card-media { aspect-ratio: 3 / 2; }
+  .photo .card-media img { width: 100%; height: 100%; object-fit: cover; }
+  .photo .card-body { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .photo h3 { margin: 0; font-size: 1rem; }
+  .tag { flex-shrink: 0; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.2em 0.6em; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .tag--pixabay { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .tag--adobe { color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
   .videos .card-media { position: relative; }
   .play { position: absolute; inset: 0; margin: auto; width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,0.6); color: #fff; font-size: 1.1rem; padding-left: 0.2rem; }
 

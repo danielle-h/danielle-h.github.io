@@ -27,6 +27,7 @@ export const nav = [
   { href: '/posts/', label: 'Posts' },
   { href: '/sketches/', label: 'Sketches' },
   { href: '/#apps', label: 'Apps & tools' },
+  { href: '/#photos', label: 'Photos' },
   { href: '/#music', label: 'Music' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
