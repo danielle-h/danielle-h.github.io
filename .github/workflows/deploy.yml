@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Not published automatically: the live site is the old Jekyll site in docs/.
+# To publish the Astro site, set Settings -> Pages -> Source to "GitHub Actions" and run this workflow by hand.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
