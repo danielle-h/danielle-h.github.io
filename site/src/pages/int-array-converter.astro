@@ -45,7 +45,10 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
-  .bytes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 2rem; }
+  .bytes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.4rem; margin-top: 2rem; }
+  .byte { flex-direction: column; }
+  .byte span { padding: 0.15rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .byte input { text-align: center; padding: 0.6em 0.2em; }
   .byte, .int { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
   .byte span, .int span { display: grid; place-items: center; padding: 0 0.7rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); background: var(--bg-alt); border-right: 1px solid var(--line); }
   input, select { font: inherit; font-family: var(--font-mono); color: var(--text); background: transparent; border: 0; padding: 0.6em 0.7em; width: 100%; min-width: 0; }
@@ -55,5 +58,5 @@ import Base from '../layouts/Base.astro';
   .buttons .btn { cursor: pointer; }
   .thanks { text-align: center; margin-top: 4rem; font-style: italic; color: var(--muted); }
   .bmc { display: flex; justify-content: center; }
-  @media (max-width: 520px) { .bytes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .bytes { gap: 0.25rem; } .byte input { font-size: 0.85rem; } }
 </style>
