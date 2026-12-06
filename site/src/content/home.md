@@ -5,12 +5,12 @@
 
 description: Projects, tools, videos, and posts by Danielle Honigstein
 
-# ── Top of the page. heading, text: over the growing vines. label, hire: in the strip just below. vinesCaption: opens the p5.js sketches section ──
+# ── Top of the page. heading, text: over the growing vines. label, hire: in the strip just below. vinesCaption: bottom of the vines ──
 hero:
   label: Programmer · Physicist · Musician · Digital artist
   heading: Welcome!
   text: "This is where I keep the things I make with code for fun: games, free tools, sketches, music and posts."
-  hire: "Looking to hire me? My freelance work is at Honey & Stone: apps, research software, and devices that talk to phones."
+  hire: "Looking to hire me? My freelance work is at Honey & Stone: apps, research software, and integrated systems."
   vinesCaption: "A p5.js sketch of growing vines. Hypnotizing, isn't it?"
 
 # ── Apps & games ──

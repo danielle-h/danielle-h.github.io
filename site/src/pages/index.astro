@@ -25,6 +25,11 @@ const sk = home.sketches;
         <a class="btn" href="#apps">Apps &amp; tools</a>
         <a class="btn" href="#music">Music</a>
       </div>
+      <p class="caption">
+        {hero.vinesCaption} Here is <a href="https://github.com/danielle-h/danielle-h.github.io/tree/main/docs/processing/vines">the code</a>,
+        a <a href="/sketches/vines/?fullscreen=true&maxVines=20">full-screen version</a> you can
+        <a href="/tools/p5js/2022/12/20/embed-iframe.html">use as a screensaver</a>, and <a href="/sketches/">more sketches</a>.
+      </p>
     </div>
   </section>
 
@@ -70,11 +75,6 @@ const sk = home.sketches;
         <div>
           <p class="label">{sk.label}</p>
           <h2>{sk.heading}</h2>
-          <p class="max">
-            <b>At the top of this page:</b> {hero.vinesCaption} Here is <a href="https://github.com/danielle-h/danielle-h.github.io/tree/main/docs/processing/vines">the code</a>,
-            a <a href="/sketches/vines/?fullscreen=true&maxVines=20">full-screen version</a> you can
-            <a href="/tools/p5js/2022/12/20/embed-iframe.html">use as a screensaver</a>, and <a href="/sketches/">more sketches</a>.
-          </p>
           <p class="muted max">{sk.text}</p>
         </div>
         <a href="/sketches/">{sk.link}</a>
@@ -147,6 +147,9 @@ const sk = home.sketches;
   .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; }
   .hero .btn:not(.btn--primary) { color: #e6ede9; border-color: rgba(255,255,255,0.25); }
   .hero .btn--primary { background: var(--leaf); border-color: var(--leaf); color: #06110d; }
+
+  .caption { font-size: 0.9rem; color: #b4c4bc; max-width: 36rem; margin: 3.5rem 0 0; text-shadow: 0 1px 3px #000; }
+  .caption a { color: var(--mint); }
 
   .sub { margin-top: 3.5rem; }
   h2 + .grid, .max + .grid, .actions + .grid { margin-top: 2rem; }
