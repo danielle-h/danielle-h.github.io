@@ -8,3 +8,4 @@ Personal site. Astro project in `site/`, deployed to GitHub Pages by `.github/wo
 - `build.format: 'preserve'` in `astro.config.mjs` is what makes `x.astro` become `x.html` and `x/index.astro` become `x/index.html`.
 - `docs/` is the old Jekyll site, kept as a rollback. Don't delete it or edit it.
 - Professional work lives on a separate site, Honey & Stone (honey-and-stone repo); this site links to it.
+- Links to other sites open in a new tab: a small script at the end of `site/src/layouts/Base.astro` does it for every page, so there's no need to add `target` by hand.

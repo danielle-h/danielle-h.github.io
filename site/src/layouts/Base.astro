@@ -79,5 +79,15 @@ const ogImage = new URL(image, site.url).href;
     {!bare && <Header />}
     <main id="main"><slot /></main>
     {!bare && <Footer />}
+    <script is:inline>
+      // Links that leave the site open in a new tab.
+      document.querySelectorAll('a[href]').forEach((a) => {
+        if (!/^https?:/.test(a.protocol) || a.hostname === location.hostname) return;
+        a.target = '_blank';
+        const rel = new Set((a.rel || '').split(/\s+/).filter(Boolean));
+        rel.add('noopener');
+        a.rel = [...rel].join(' ');
+      });
+    </script>
   </body>
 </html>
