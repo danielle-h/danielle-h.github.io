@@ -43,10 +43,24 @@ const ogImage = new URL(image, site.url).href;
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
     <link rel="manifest" href="/assets/favicon/site.webmanifest" />
-    <meta name="theme-color" content="#0b0f0e" />
+    <meta name="theme-color" content="#0b0f0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f6f2" media="(prefers-color-scheme: light)" />
     <script is:inline>
-      // Apply the saved theme before the page paints. Dark is the default.
-      try { const t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+      // Pick the theme before the page paints: the visitor's saved choice, otherwise the system setting.
+      // Until the visitor picks one with the toggle, the page follows system changes too.
+      (function () {
+        var root = document.documentElement;
+        var system = window.matchMedia('(prefers-color-scheme: light)');
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        function apply(light) { if (light) root.dataset.theme = 'light'; else delete root.dataset.theme; }
+        apply(saved ? saved === 'light' : system.matches);
+        system.addEventListener('change', function (e) {
+          var now = null;
+          try { now = localStorage.getItem('theme'); } catch (err) {}
+          if (!now) apply(e.matches);
+        });
+      })();
     </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
