@@ -1,6 +1,7 @@
 ---
 // /int-array-converter.html — the int <-> byte array tool. The logic is in public/js/convert.js (unchanged).
 import Base from '../layouts/Base.astro';
+import SupportMe from '../components/SupportMe.astro';
 ---
 <Base path="/int-array-converter.html" title="Int to byte array converter (and vice versa)" description="Int to byte array converter and vice versa. hex or decimal bytes.">
   <Fragment slot="head">
@@ -34,12 +35,7 @@ import Base from '../layouts/Base.astro';
       </div>
       <label class="int"><span>Int</span><input type="text" id="result" /></label>
 
-      <p class="thanks">Found it useful?</p>
-      <div class="bmc">
-        <script is:inline type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button"
-          data-slug="369WkrTTU6" data-color="#000000" data-emoji="🍫" data-font="Cookie" data-text="Buy me a hot chocolate"
-          data-outline-color="#ffffff" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
-      </div>
+      <SupportMe question="Found it useful?" />
     </div>
   </section>
 </Base>
@@ -56,7 +52,5 @@ import Base from '../layouts/Base.astro';
   input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
   .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.5rem 0; }
   .buttons .btn { cursor: pointer; }
-  .thanks { text-align: center; margin-top: 4rem; font-style: italic; color: var(--muted); }
-  .bmc { display: flex; justify-content: center; }
   @media (max-width: 520px) { .bytes { gap: 0.25rem; } .byte input { font-size: 0.85rem; } }
 </style>

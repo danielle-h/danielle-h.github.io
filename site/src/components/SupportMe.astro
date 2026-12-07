@@ -1,0 +1,20 @@
+---
+// "Found it useful?" and the Buy Me a Coffee button, under the free tools and games.
+interface Props {
+  question: string; // e.g. "Enjoyed playing?"
+  gap?: string; // space above the question
+}
+const { question, gap = '4rem' } = Astro.props;
+---
+<p class="thanks" style={`margin-top: ${gap}`}>{question}</p>
+<div class="bmc">
+  <script is:inline type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
+    data-name="bmc-button" data-slug="369WkrTTU6" data-color="#000000" data-emoji="🍫" data-font="Cookie"
+    data-text="Buy me a hot chocolate" data-outline-color="#ffffff" data-font-color="#ffffff"
+    data-coffee-color="#FFDD00"></script>
+</div>
+
+<style>
+  .thanks { text-align: center; font-style: italic; color: var(--muted); }
+  .bmc { display: flex; justify-content: center; }
+</style>

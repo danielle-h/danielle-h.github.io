@@ -1,6 +1,7 @@
 ---
 // /space-short.html — Space Short, the Unity WebGL game. The game files are in public/Build and public/TemplateData (unchanged).
 import Base from '../layouts/Base.astro';
+import SupportMe from '../components/SupportMe.astro';
 ---
 <Base path="/space-short.html" title="Space Short" description="Space Short game. 10 levels, 2 bosses, no distractions. Can you beat it?" image="/assets/images/space-short-screenshot-1-crop.png">
   <Fragment slot="head">
@@ -104,13 +105,7 @@ import Base from '../layouts/Base.astro';
           Privacy policy (spoiler: no data is collected) <a href="/space-short-privacy/">here</a>, and the
           <a href="/space-short-credits/">credits</a>. If you encounter any issues, please
           <a href="https://github.com/danielle-h/space-short/issues">open an issue</a>.</i></p>
-        <p class="thanks">Enjoyed playing?</p>
-        <div class="bmc">
-          <script is:inline type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
-            data-name="bmc-button" data-slug="369WkrTTU6" data-color="#000000" data-emoji="🍫" data-font="Cookie"
-            data-text="Buy me a hot chocolate" data-outline-color="#ffffff" data-font-color="#ffffff"
-            data-coffee-color="#FFDD00"></script>
-        </div>
+        <SupportMe question="Enjoyed playing?" gap="2.5rem" />
       </div>
     </div>
   </section>
@@ -124,6 +119,4 @@ import Base from '../layouts/Base.astro';
   :global(#unity-container.unity-desktop) { position: relative !important; left: auto !important; top: auto !important; transform: none !important; margin: 1.5rem auto 0; width: max-content; max-width: 100%; }
   :global(#unity-canvas) { background: #000; max-width: 100%; border-radius: 6px; }
   .text { margin: 4rem auto 0; text-align: left; }
-  .thanks { text-align: center; margin-top: 2.5rem; font-style: italic; color: var(--muted); }
-  .bmc { display: flex; justify-content: center; }
 </style>

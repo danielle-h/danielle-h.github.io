@@ -14,7 +14,7 @@ const sk = home.sketches;
 ---
 <Base description={home.description}>
   <!-- Top: text over the live growing vines -->
-  <section class="hero">
+  <section class="hero on-dark">
     <iframe class="vines" src="/sketches/vines/?fullscreen=true&maxVines=20" title="Growing vines, a p5.js sketch" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
     <div class="shade" aria-hidden="true"></div>
     <div class="wrap hero-inner">
@@ -173,8 +173,6 @@ const sk = home.sketches;
   .roles { font-family: var(--font-mono); font-size: clamp(0.95rem, 1.6vw, 1.1rem); letter-spacing: 0.04em; color: var(--text); }
   .hire a { color: var(--accent-2); text-decoration: none; }
   .hire a:hover { text-decoration: underline; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; }
-  .hero .btn:not(.btn--primary) { color: #e6ede9; border-color: rgba(255,255,255,0.25); }
   .hero .btn--primary { background: var(--leaf); border-color: var(--leaf); color: #06110d; }
 
   .caption { font-size: 0.9rem; color: #b4c4bc; max-width: 36rem; margin: 3.5rem 0 0; text-shadow: 0 1px 3px #000; }

@@ -107,6 +107,10 @@ img { height: auto; }
 .btn:hover { border-color: var(--accent); color: var(--text); }
 .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
 .btn--primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); transform: translateY(-1px); }
+/* A row of buttons. */
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; }
+/* Areas that stay dark in both themes (the vines, the 404 rain): light outline buttons. */
+.on-dark .btn:not(.btn--primary) { color: #e6ede9; border-color: rgba(255,255,255,0.25); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
 .chips li, .chips a {
