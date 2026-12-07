@@ -31,7 +31,7 @@ export function excerpt(p: Post, max = 180): string {
     .replace(/<[^>]+>/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`#>]/g, '')
+    .replace(/[*_`#>~]/g, '')
     .split(/\n\s*\n/)
     .map((s) => s.replace(/\s+/g, ' ').trim())
     .find((s) => s.length > 40) ?? '';
