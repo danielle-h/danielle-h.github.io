@@ -81,7 +81,7 @@ const ogImage = new URL(image, site.url).href;
     })} />
     {site.cloudflareAnalytics && (
       // Cloudflare Web Analytics: counts visits without cookies (see /privacy/).
-      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalytics })}></script>
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalytics })}></script>
     )}
     <slot name="head" />
   </head>

@@ -6,7 +6,7 @@ export const site = {
   url: 'https://danielle-honig.com',
   professional: 'https://honey-and-stone.com',
   // Cloudflare Web Analytics token: counts visits without cookies. Empty = no analytics script.
-  cloudflareAnalytics: '',
+  cloudflareAnalytics: 'fe4ee698145b439ba5dbc5444ff24f5c',
   googleSiteVerification: '2IV4mZQXYmms3Se9c9rvhR_bCDPBZBeTQTbW46yLdPo',
   // Web3Forms key used by the contact form. Messages arrive by email.
   formKey: '07400497-0bba-4e59-a636-342a79b01c3b',
