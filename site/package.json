@@ -7,7 +7,9 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "check-links": "node scripts/check-links.mjs"
+    "check-links": "node scripts/check-links.mjs",
+    "check-privacy": "node scripts/check-privacy.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -18,6 +20,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
     "typescript": "^6.0.3"
   }
 }

@@ -75,6 +75,7 @@ function setup() {
     speedSlider = createSlider(1, 10, 5); //slider
     speedSlider.parent("slider-div");
     speedSlider.class("slider");
+    speedSlider.attribute("aria-label", "Diffusion speed"); //for screen readers
     speedSlider.input(updateSpeedValue);
     let maxLabel = createSpan("10"); //right label - max
     maxLabel.parent("slider-div");
@@ -86,6 +87,7 @@ function setup() {
     numDropLabel.parent("numdrop-div");
     numInput = createInput(numDrops.toString());
     numInput.parent("numdrop-div");
+    numInput.attribute("aria-label", "Number of drops");
 
     //color
     let colorDiv = createDiv().id("color-div"); //containing div
@@ -94,8 +96,10 @@ function setup() {
     colrLabel.parent("color-div");
     colorPicker1 = createColorPicker(c1);
     colorPicker1.parent("color-div");
+    colorPicker1.attribute("aria-label", "First color");
     colorPicker2 = createColorPicker(c2);
     colorPicker2.parent("color-div");
+    colorPicker2.attribute("aria-label", "Second color");
     randomCheckbox = createCheckbox("Use random", true);
     randomCheckbox.parent("color-div");
 

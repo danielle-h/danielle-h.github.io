@@ -39,7 +39,7 @@
   --card-hover: #f8faf7;
   --text: var(--ink);
   --muted: #4d5f57;
-  --accent: #0f7a63;
+  --accent: #0e745e; /* a shade darker than #0f7a63 so it passes contrast on the grey sections */
   --accent-2: #7a4fb0;
   --line: #d3ddd7;
   color-scheme: light;
@@ -100,6 +100,7 @@ img { height: auto; }
   padding: 0.75em 1.3em;
   border-radius: 999px;
   border: 1px solid var(--line);
+  background: transparent; /* <button>s otherwise get the browser's grey */
   color: var(--text);
   text-decoration: none;
   transition: border-color 0.15s, background 0.15s, transform 0.15s;

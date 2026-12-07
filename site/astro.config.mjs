@@ -10,6 +10,6 @@ export default defineConfig({
   compressHTML: true,
   // Curly quotes in Markdown are on by default (like Kramdown on the old site).
   markdown: {
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-default' } },
   },
 });

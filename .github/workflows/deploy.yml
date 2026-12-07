@@ -36,6 +36,11 @@ jobs:
       - run: npm run build
       # Every old address and internal link must still work before anything is published.
       - run: npm run check-links
+      # Nothing is loaded from other sites except the services listed in scripts/check-privacy.mjs.
+      - run: npm run check-privacy
+      # Browser tests: the converter gives the right answers, and every page passes the accessibility check.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
