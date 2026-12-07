@@ -15,7 +15,7 @@ Full English version [here](https://www.youtube.com/watch?v=mSKDRyqCIrI). You ca
 
 <!--more-->
 
-<div class="video"><iframe src="https://www.youtube.com/embed/QgbwK5-Iaig?si=XZkZrBYOtTICy1Uc" title="Video" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/QgbwK5-Iaig?si=XZkZrBYOtTICy1Uc" title="Video" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
 
 <hr>
 

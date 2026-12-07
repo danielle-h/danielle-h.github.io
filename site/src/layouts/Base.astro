@@ -79,13 +79,10 @@ const ogImage = new URL(image, site.url).href;
         'https://honey-and-stone.com/',
       ],
     })} />
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalytics}`}></script>
-    <script is:inline define:vars={{ id: site.googleAnalytics }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', id);
-    </script>
+    {site.cloudflareAnalytics && (
+      // Cloudflare Web Analytics: counts visits without cookies (see /privacy/).
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalytics })}></script>
+    )}
     <slot name="head" />
   </head>
   <body>

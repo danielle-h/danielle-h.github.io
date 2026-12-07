@@ -14,6 +14,6 @@ In the [second article](https://medium.com/@dsavir-h/animating-widgets-in-flutte
 
 In this article, we will explore the Flow widget:
 
-<div class="video"><iframe src="https://www.youtube.com/embed/NG6pvXpnIso" title="Video" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/NG6pvXpnIso" title="Video" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
 
 Read more [here](https://medium.com/@dsavir-h/animating-widgets-in-flutter-grids-2a7385015bf8).

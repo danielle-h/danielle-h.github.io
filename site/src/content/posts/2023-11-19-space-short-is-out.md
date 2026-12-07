@@ -14,7 +14,7 @@ Finally, Space short is out. Play it online [here](https://danielle-honig.com/sp
 
 I created a trailer using [kdenlive](https://kdenlive.org/en/):
 
-<div class="video"><iframe src="https://www.youtube.com/embed/Iobc0-rxRZA?si=hzGJZl-VZjWjGT85" title="Video" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Iobc0-rxRZA?si=hzGJZl-VZjWjGT85" title="Video" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
 
 Kdenlive is an awesome free and open source video editor that is capable of so much more than I asked of it.
 

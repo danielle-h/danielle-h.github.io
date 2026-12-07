@@ -1,0 +1,16 @@
+# Dependabot opens a pull request when the site's packages or the workflow's actions have updates.
+# The deploy workflow checks each pull request (type check, build, link check); nothing goes live until it is merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: monthly
+    groups:
+      # Small updates come together in one pull request; major versions (e.g. Astro 7 -> 8) get their own.
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

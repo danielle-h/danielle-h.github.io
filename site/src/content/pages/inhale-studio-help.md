@@ -7,7 +7,7 @@ permalink: /inhale-studio-help/
 
 Inhale Studio helps you create and run guided breathing sessions with your own pacing, visuals, and music.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/rz9pzQZBTJc?si=QsnpsDmBXSR2QVpH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/rz9pzQZBTJc?si=QsnpsDmBXSR2QVpH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## What you can do
 

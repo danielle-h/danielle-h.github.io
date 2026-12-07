@@ -1,9 +1,11 @@
 name: Deploy to GitHub Pages
 
 # Publishes the Astro site in site/ on every push to main (Settings -> Pages -> Source: "GitHub Actions").
+# Pull requests (e.g. from Dependabot) only run the checks; nothing is published until they are merged.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -29,16 +31,20 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
+      # Type check: .astro and .ts files, and the content rules in content.config.ts.
+      - run: npm run check
       - run: npm run build
       # Every old address and internal link must still work before anything is published.
       - run: npm run check-links
-      - uses: actions/upload-pages-artifact@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist
           # Needed for /.well-known/assetlinks.json (Android app links); hidden folders are left out otherwise.
           include-hidden-files: true
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

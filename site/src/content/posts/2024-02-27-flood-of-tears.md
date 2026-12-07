@@ -37,7 +37,7 @@ vines-8c89403b278d). The other, which is also the ending of the video, is the
 [Flood of Tears](https://pixabay.com/videos/flood-tears-sad-weeping-
 grief-200676/) (link is to Pixabay).
 
-<iframe width="95%"  style = "aspect-ratio:16/9" src="https://www.youtube.com/embed/fUEZRcjXwNU" title="I need - Danielle Honigstein - Animaker and Processing video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="95%"  style = "aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/fUEZRcjXwNU" title="I need - Danielle Honigstein - Animaker and Processing video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 Tears fall and splash in a growing puddle that takes over the screen until
 it’s filled. Because sometimes, grief knows no bounds.
