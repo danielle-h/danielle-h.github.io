@@ -37,8 +37,7 @@ impractical, and possibly even dangerous if you don’t find a safe place to
 stop. On the other hand, [especially
 in](https://stories.bringthemhomenow.net/) [these sad
 times](https://w.ynet.co.il/news/absent?externalurl=true), we [really
-need](https://yaledailynews.com/blog/2023/12/04/ben-zion-free-palestine-from-
-hamas/) all the prayers we can get.
+need](https://yaledailynews.com/blog/2023/12/04/ben-zion-free-palestine-from-hamas/) all the prayers we can get.
 
 One solution would be to recite the prayer before I leave. Not the best
 solution, but better than nothing.

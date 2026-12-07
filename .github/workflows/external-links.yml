@@ -1,0 +1,43 @@
+name: Check links to other sites
+
+# Every Monday: visits every link to another site and, if any are dead, opens (or updates) an issue
+# listing them, which GitHub emails to you. It never blocks publishing: other sites can be down for a while.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - id: links
+        run: npm run check-external-links
+        continue-on-error: true
+      - name: Open or update the "Dead links" issue
+        if: steps.links.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Dead links to other sites"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file external-links-report.md
+          else
+            gh issue create --title "$title" --body-file external-links-report.md
+          fi

@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check-links": "node scripts/check-links.mjs",
     "check-privacy": "node scripts/check-privacy.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "check-external-links": "node scripts/check-external-links.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

@@ -21,8 +21,7 @@ Scrolling down, looking at the names? That is not the efficiency I want when
 using ChatGPT.
 
 For reasons that escape me, [OpenAI have not implemented
-this](https://community.openai.com/t/implementing-chatgpt-history-search-
-capability/225778). There are a [number of Chrome
+this](https://community.openai.com/t/implementing-chatgpt-history-search-capability/225778). There are a [number of Chrome
 extensions](https://chromewebstore.google.com/search/chatgpt%20search%20history),
 but I really didn’t have the patience to research each one and see if they are
 private or not. And frankly, I have ChatGPT at my fingertips, why not ask it

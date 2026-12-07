@@ -6,7 +6,7 @@ date: 2023-11-19
 permalink: "/unity/space short/2023/11/19/space-short-is-out.html"
 ---
 
-Finally, Space short is out. Play it online [here](https://danielle-honig.com/space-short). Download it to Android [here](https://play.google.com/store/apps/details?id=com.HoneystoneGames.SpaceShort). Check out the source code [here](Github: https://github.com/danielle-h/space-short). Would love to hear your comments :)
+Finally, Space short is out. Play it online [here](https://danielle-honig.com/space-short). Download it to Android [here](https://play.google.com/store/apps/details?id=com.HoneystoneGames.SpaceShort). Check out the source code [here](https://github.com/danielle-h/space-short). Would love to hear your comments :)
 
 ![Space Short screenshot](/assets/images/space-short-screenshot-1-crop.png)
 

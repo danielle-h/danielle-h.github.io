@@ -172,7 +172,7 @@ Note the values in the function:
 
 `x` and `y` are both `0.5 + animation.value * 0.5`, that is, they go between 0.5 and 1. `z` is 1, signifying no change.
 
-As you can see, you can play around to your hearts’ content, using an [AnimatedBuilder](https://api.flutter.dev/flutter/widgets/AnimatedBuilder-class.html), a [Transform](https://api.flutter.dev/flutter/widgets/Transform-class.html) widget, and the endless possibilities of the [Matrix4](https://api.flutter.dev/flutter/vector_math/Matrix4-class.html) helper functions.
+As you can see, you can play around to your hearts’ content, using an [AnimatedBuilder](https://api.flutter.dev/flutter/widgets/AnimatedBuilder-class.html), a [Transform](https://api.flutter.dev/flutter/widgets/Transform-class.html) widget, and the endless possibilities of the [Matrix4](https://api.flutter.dev/flutter/package-vector_math_vector_math_64/Matrix4-class.html) helper functions.
 
 Animate on.
 

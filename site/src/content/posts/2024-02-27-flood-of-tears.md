@@ -32,10 +32,8 @@ I think I’ll need, and then I’ll fold me and lay me on a shelf_
 
 While most of the video was the text of the song, I also used two [Processing
 ](https://processing.org/)animations for the video. One was [growing and
-flowering vines](https://medium.com/@dsavir-h/the-digital-art-of-growing-
-vines-8c89403b278d). The other, which is also the ending of the video, is the
-[Flood of Tears](https://pixabay.com/videos/flood-tears-sad-weeping-
-grief-200676/) (link is to Pixabay).
+flowering vines](https://medium.com/@dsavir-h/the-digital-art-of-growing-vines-8c89403b278d). The other, which is also the ending of the video, is the
+[Flood of Tears](https://pixabay.com/videos/flood-tears-sad-weeping-grief-200676/) (link is to Pixabay).
 
 <iframe width="95%"  style = "aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/fUEZRcjXwNU" title="I need - Danielle Honigstein - Animaker and Processing video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
@@ -44,10 +42,7 @@ it’s filled. Because sometimes, grief knows no bounds.
 
 And for the last few months, grief, for [completely
 ](https://www.bringthemhome-diy.com/)[different
-](https://www.unwomen.org/en/news-stories/statement/2023/12/un-women-
-statement-on-the-situation-in-israel-and-
-gaza)[reasons](https://govextra.gov.il/mda/october-7/october-7/what-happened-
-on-the-7th-of-october/), has been all-encompassing. So I revisited this code.
+](https://www.unwomen.org/en/news-stories/statement/2023/12/un-women-statement-on-the-situation-in-israel-and-gaza)[reasons](https://govextra.gov.il/mda/october-7/october-7/what-happened-on-the-7th-of-october/), has been all-encompassing. So I revisited this code.
 
 Sometimes code can give comfort.
 <img src="/assets/images/2024-02-23-flood-of-tears/comfort%20in%20coding.jpg" alt="alt text" class="align-center" loading="lazy" />
@@ -180,8 +175,7 @@ Now we need it to splash.
 The splash is a few circular droplets. What is interesting about them is that
 they have an upward starting velocity, and then they fall with gravity. In
 other words, we need some [basic
-physics](https://www.physicsclassroom.com/class/1DKin/Lesson-5/How-Fast-and-
-How-Far).
+physics](https://www.physicsclassroom.com/class/1DKin/Lesson-5/How-Fast-and-How-Far).
 
 ```java
 class Droplet {
