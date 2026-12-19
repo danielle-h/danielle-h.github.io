@@ -19,7 +19,7 @@ apps:
   heading: Try them out
   items:
     - title: Auto Traveler's Prayer
-      text: Reads the traveler's prayer (tefilat haderech) aloud at the time you choose, so drivers never have to stop the car to say it. Android only.
+      text: Plays the traveler's prayer (tefilat haderech) at the time you choose, so drivers never have to stop the car to say it. Android only.
       image: /assets/images/tefilat.png
       url: https://play.google.com/store/apps/details?id=com.honeystone.tefilat_haderech
     - title: Space Short
